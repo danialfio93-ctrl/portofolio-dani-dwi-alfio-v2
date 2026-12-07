@@ -20,4 +20,4 @@ Website portofolio pribadi yang menampilkan profil singkat, riwayat pendidikan, 
 - **Lenis Smooth Scroll**
 
 ## Link Live Demo
-- **Live Demo (GitHub Pages):** https://danialfio93-ctrl.github.io/nama-repository-kamu/
+- **Live Demo (GitHub Pages):**https://github.com/danialfio93-ctrl/portofolio-dani-dwi-alfio-v2
