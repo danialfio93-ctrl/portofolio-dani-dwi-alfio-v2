@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>portofolio dhanzzq | Dani Dwi Alfio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- PRELOADER "portofolio dhanzzq" -->
+  <div id="preloader" class="preloader-screen">
+    <div class="preloader-inner">
+      <div class="preloader-brand">portofolio dhanzzq</div>
+      <div class="preloader-percent">
+        <span id="loaderPercent">0</span><span class="percent-blue">%</span>
+      </div>
+      <div class="preloader-bar">
+        <div class="preloader-bar-fill" id="loaderBarFill"></div>
+      </div>
+      <div class="preloader-label">Memuat assets...</div>
+    </div>
+  </div>
+
+  <!-- LATAR BELAKANG HIDUP -->
+  <canvas id="spaceCanvas"></canvas>
+
+  <!-- FLOATING iOS LIQUID GLASS NAVBAR -->
+  <div class="floating-nav-wrap">
+    <div class="d-flex flex-column align-items-center">
+      <nav class="floating-nav ios-liquid-glass" id="mainNav">
+        <span class="nav-mobile-brand" id="navMobileBrand">dhanzzq.dev</span>
+
+        <div class="nav-desktop-links">
+          <a href="#home" class="active">Home</a>
+          <a href="#about">About</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-divider"></div>
+
+        <button type="button" class="nav-sound-btn" id="sfxToggleBtn" title="Toggle Suara Sentuhan">
+          <i class="bi bi-volume-up-fill" id="sfxIcon"></i>
+        </button>
+        <button type="button" class="nav-mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu" aria-expanded="false">
+          <i class="bi bi-list" id="mobileMenuIcon"></i>
+        </button>
+      </nav>
+
+      <!-- DROPDOWN MENU iOS LIQUID GLASS KHUSUS LAYAR HP -->
+      <div class="mobile-glass-drawer ios-liquid-glass" id="mobileGlassDrawer">
+        <a href="#home" class="mobile-nav-link active">
+          <span>Home</span>
+          <span class="mobile-active-dot"></span>
+        </a>
+        <a href="#about" class="mobile-nav-link">
+          <span>About</span>
+          <span class="mobile-active-dot"></span>
+        </a>
+        <a href="#portfolio" class="mobile-nav-link">
+          <span>Portfolio</span>
+          <span class="mobile-active-dot"></span>
+        </a>
+        <a href="#contact" class="mobile-nav-link">
+          <span>Contact</span>
+          <span class="mobile-active-dot"></span>
+        </a>
+        <a href="#contact" class="mobile-drawer-cta">
+          Hubungi Saya <i class="bi bi-send"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="home" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-7 order-2 order-lg-1">
+          <h1 class="hero-title reveal-words">
+            <span class="hero-title-accent">Welcome to</span><br />
+            My Portfolio
+          </h1>
+          <div class="hero-typing">
+            <span id="typingText"></span><span class="cursor-blink"></span>
+          </div>
+          <p class="hero-desc">
+            Aku suka ngulik hal baru, bereksperimen dengan jaringan dan kode web, serta melihat ide random berubah jadi sesuatu yang nyata. Dunia teknologi punya banyak hal menarik buat dieksplorasi, mulai dari konfigurasi MikroTik, database, sampai tampilan web interaktif :D
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="#portfolio" class="btn-primary-glow">
+              Lihat Projek <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="#contact" class="btn-dark-outline">
+              Hubungi Saya <i class="bi bi-send"></i>
+            </a>
+          </div>
+
+          <div class="find-me-row">
+            <span class="find-me-label">FIND ME</span>
+            <a href="https://github.com" target="_blank" rel="noopener" class="social-pill-icon ios-liquid-glass" title="GitHub">
+              <i class="bi bi-github"></i>
+            </a>
+            <a href="https://www.instagram.com/dhanzzq1?cnvx=eTBodm55czFhdzRo&utm_source=qr" target="_blank" rel="noopener" class="social-pill-icon ios-liquid-glass" title="Instagram @dhanzzq1">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="https://www.tiktok.com/@dhanzzq1?_r=1&_t=ZS-9BzOvOhStwT" target="_blank" rel="noopener" class="social-pill-icon ios-liquid-glass" title="TikTok @dhanzzq1">
+              <i class="bi bi-tiktok"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- LANYARD ID CARD -->
+        <div class="col-lg-5 order-1 order-lg-2">
+          <div class="lanyard-stage">
+            <div class="lanyard-pivot" id="lanyardCard">
+              <div class="lanyard-strap">
+                <span>DANI DWI ALFIO</span>
+              </div>
+              <div class="lanyard-clip"></div>
+
+              <div class="id-badge-holder ios-liquid-glass" id="idBadgeHolder">
+                <div class="id-slot-hole"></div>
+
+                <!-- SISI DEPAN KARTU -->
+                <div class="id-card-face id-card-front">
+                  <div class="id-top-meta">
+                    <span class="id-tag-junior">XI TJKT 1</span>
+                    <div class="id-school-mini">
+                      <span>SMKN 1<br />KOTA BLITAR</span>
+                      <img src="img/logo%20smkn%201%20kota%20blitar.jpeg" alt="Logo SMKN 1 Kota Blitar" />
+                    </div>
+                  </div>
+
+                  <div class="id-big-role">DEVELOPER</div>
+
+                  <div class="id-photo-area ratio-9x16-box">
+                    <img
+                      src="img/id%20card.jpeg"
+                      alt="Dani Dwi Alfio"
+                      class="id-profile-crop"
+                      onerror="if (!this.dataset.fallback) { this.dataset.fallback = '1'; this.src = 'img/foto%20profile.png'; }"
+                    />
+                    <div class="id-vertical-major">TEKNIK JARINGAN</div>
+                    <div class="id-name-strip">DANI DWI ALFIO</div>
+                  </div>
+
+                  <div class="id-bottom-footer">
+                    <div class="port-word">PORTFOLIO</div>
+                    <div class="motto-word">Don't repeat<br />yourself</div>
+                  </div>
+                </div>
+
+                <!-- SISI BELAKANG KARTU -->
+                <div class="id-card-face id-card-back">
+                  <div class="id-back-header">
+                    <span class="id-scan-badge">PROFILE ID</span>
+                    <div class="id-school-mini">
+                      <span>SMKN 1<br />KOTA BLITAR</span>
+                      <img src="img/logo%20smkn%201%20kota%20blitar.jpeg" alt="Logo SMKN 1 Kota Blitar" />
+                    </div>
+                  </div>
+
+                  <div class="id-back-info-panel">
+                    <div class="id-connect-title">CONNECT OUR<br /><span>SOSMED</span></div>
+                    <div class="id-back-handle">@dhanzzq1</div>
+                    <div class="id-back-links">
+                      <a href="https://www.instagram.com/dhanzzq1?cnvx=eTBodm55czFhdzRo&utm_source=qr" target="_blank" rel="noopener" class="id-back-pill">
+                        <i class="bi bi-instagram"></i> Instagram
+                      </a>
+                      <a href="https://www.tiktok.com/@dhanzzq1?_r=1&_t=ZS-9BzOvOhStwT" target="_blank" rel="noopener" class="id-back-pill">
+                        <i class="bi bi-tiktok"></i> TikTok
+                      </a>
+                    </div>
+                    <div class="id-back-meta-list">
+                      <div><span>Kelas</span><strong>XI TJKT 1 • Absen 15</strong></div>
+                      <div><span>Sekolah</span><strong>SMKN 1 Kota Blitar</strong></div>
+                    </div>
+                  </div>
+
+                  <div class="id-back-footer">
+                    <div class="fw-bold">DANI DWI ALFIO</div>
+                    <small>Junior Developer • TJKT</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT + EDUCATION SECTION ================= -->
+  <section id="about" class="section-block">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-4 text-center text-lg-start about-reveal-item">
+          <h2 class="about-headline reveal-words">
+            Hi, I'm Dani Dwi Alfio
+          </h2>
+          <a href="#contact" class="btn-primary-glow mt-4">
+            <i class="bi bi-person-lines-fill"></i> Hubungi Saya
+          </a>
+        </div>
+
+        <div class="col-lg-4 about-reveal-item">
+          <div class="spider-portrait-stage" id="spiderPortrait">
+            <div class="portrait-blend-box ios-liquid-glass" id="spiderTiltBox">
+              <img src="img/foto%20profile.png" alt="Dani Dwi Alfio" class="about-img-base" />
+              <img src="img/spiderman.png" alt="Spider-Man" class="about-img-spider" id="spiderOverlayImg" />
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 about-reveal-item">
+          <p class="hero-desc mb-3">
+            Saya adalah pelajar <strong class="text-white">Teknik Komputer dan Jaringan (XI TJKT 1)</strong> di SMKN 1 Kota Blitar yang suka menggabungkan infrastruktur jaringan, kode web, dan kreativitas untuk menciptakan solusi digital yang rapi dan interaktif.
+          </p>
+          <p class="hero-desc mb-4">
+            Dengan HTML, CSS, JavaScript, Bootstrap, serta konfigurasi MikroTik RouterOS &amp; Cisco, saya senang mengubah tugas praktik maupun ide kreatif menjadi karya digital yang responsif dan fungsional.
+          </p>
+          <a href="#portfolio" class="btn-dark-outline">
+            <i class="bi bi-code-slash"></i> Lihat Projek <i class="bi bi-arrow-up-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- EDUCATION (SMKN 1 KOTA BLITAR & SMPN 1 SANANKULON) -->
+      <div class="row g-4 mt-5 pt-2 edu-exp-row">
+        <div class="col-12">
+          <h3 class="edu-exp-heading reveal-words mb-3">Education</h3>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="liquid-info-card ios-liquid-glass">
+            <div class="liquid-badge-icon">
+              <img src="img/logo%20smkn%201%20kota%20blitar.jpeg" alt="SMKN 1 Kota Blitar" />
+            </div>
+            <div>
+              <h5 class="liquid-card-title">SMKN 1 Kota Blitar</h5>
+              <div class="liquid-card-sub">Teknik Komputer dan Jaringan (XI TJKT 1)</div>
+              <div class="liquid-card-year">2025 – Sekarang</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="liquid-info-card ios-liquid-glass">
+            <div class="liquid-badge-icon">
+              <img src="img/logo%20smp%201%20sanankulon.jpg" alt="Logo UPT SMPN 1 Sanankulon" />
+            </div>
+            <div>
+              <h5 class="liquid-card-title">SMPN 1 Sanankulon</h5>
+              <div class="liquid-card-sub">Sekolah Menengah Pertama</div>
+              <div class="liquid-card-year">2022 – 2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PORTFOLIO SECTION ================= -->
+  <section id="portfolio" class="section-block">
+    <div class="container">
+      <div id="portfolioMainView">
+        <div class="text-center mb-4">
+          <h2 class="fw-bold display-4 reveal-words">Portfolio</h2>
+        </div>
+
+        <div class="portfolio-tabs-wrap mb-5">
+          <div class="portfolio-tabs ios-liquid-glass" id="portfolioTabs">
+            <button type="button" class="portfolio-tab-btn active" data-tab="projects">
+              <i class="bi bi-code"></i> Projects
+            </button>
+            <button type="button" class="portfolio-tab-btn" data-tab="certificates">
+              <i class="bi bi-award"></i> Certificates
+            </button>
+            <button type="button" class="portfolio-tab-btn" data-tab="techstack">
+              <i class="bi bi-cpu"></i> Tech Stack
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: PROJECTS -->
+        <div class="tab-panel active" id="tab-projects">
+          <div class="row g-4">
+            <!-- Project 1 -->
+            <div class="col-md-4">
+              <div class="alfari-project-card ios-liquid-glass d-flex flex-column justify-content-between">
+                <div>
+                  <div class="project-thumb-box" data-ss-files="project 1.jpeg,project 1..png,project 1..jpg,project 1..jpeg,project 1.png,project 1.jpg">
+                    <div class="project-placeholder-banner">
+                      <span class="project-mini-badge">CISCO NETWORKING</span>
+                      <div class="project-mini-title">Topologi Cisco Manajemen Bandwidth</div>
+                      <small class="text-secondary">SS: project 1</small>
+                    </div>
+                  </div>
+                  <h5 class="fw-bold fs-4 mb-2">Topologi Cisco Manajemen Bandwidth Routing</h5>
+                  <p class="text-secondary small mb-4">
+                    Perancangan topologi Cisco Router (R1) dan Switch (SW1) dengan QoS &amp; Policy Routing untuk membagi bandwidth 60% VoIP, 30% Streaming, dan 10% Download.
+                  </p>
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    class="project-detail-btn"
+                    data-title="Topologi Cisco Manajemen Bandwidth Routing"
+                    data-breadcrumb="Projects  >  Topologi Cisco Manajemen Bandwidth Routing"
+                    data-ss-files="project 1.jpeg,project 1..png,project 1..jpg,project 1..jpeg,project 1.png,project 1.jpg"
+                    data-stack="Cisco IOS,QoS & Policy Routing,Class-Map & Policy-Map,Cisco Switch"
+                    data-desc="Implementasi manajemen bandwidth dan Quality of Service (QoS) pada Cisco Router R1 dan Switch SW1 menggunakan konfigurasi class-map (VOICE, STREAMING, DOWNLOAD) serta policy-map QOS-POLICY untuk memprioritaskan trafik 60% VoIP/Meeting, 30% Streaming, dan 10% Download agar jaringan lebih stabil dan efisien.">
+                    Details <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="col-md-4">
+              <div class="alfari-project-card ios-liquid-glass d-flex flex-column justify-content-between">
+                <div>
+                  <div class="project-thumb-box" data-ss-files="project 2..png,project 2.png,project 2..jpg,project 2..jpeg,project 2.jpg,project 2.jpeg">
+                    <div class="project-placeholder-banner">
+                      <span class="project-mini-badge">WEB APPLICATION</span>
+                      <div class="project-mini-title">Web Kasir — dhanzzq store</div>
+                      <small class="text-secondary">SS: project 2</small>
+                    </div>
+                  </div>
+                  <h5 class="fw-bold fs-4 mb-2">Web Kasir — dhanzzq store</h5>
+                  <p class="text-secondary small mb-4">
+                    Aplikasi kasir berbasis web untuk mencatat pilihan item, menghitung total transaksi otomatis, dan melihat ringkasan transaksi dengan cepat.
+                  </p>
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    class="project-detail-btn"
+                    data-title="Web Kasir — dhanzzq store"
+                    data-breadcrumb="Projects  >  Web Kasir — dhanzzq store"
+                    data-ss-files="project 2..png,project 2.png,project 2..jpg,project 2..jpeg,project 2.jpg,project 2.jpeg"
+                    data-stack="HTML,CSS3,JavaScript,Web Kasir"
+                    data-desc="Aplikasi kasir berbasis web untuk proyek dhanzzq store yang memudahkan pencatatan item pesanan, perhitungan otomatis total tagihan, dan ringkasan transaksi yang rapi dan responsif.">
+                    Details <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="col-md-4">
+              <div class="alfari-project-card ios-liquid-glass d-flex flex-column justify-content-between">
+                <div>
+                  <div class="project-thumb-box" data-ss-files="project 3.jpeg,project 3..png,project 3..jpg,project 3..jpeg,project 3.png,project 3.jpg">
+                    <div class="project-placeholder-banner">
+                      <span class="project-mini-badge">NETWORKING</span>
+                      <div class="project-mini-title">MikroTik Hotspot &amp; Custom Login</div>
+                      <small class="text-secondary">SS: project 3</small>
+                    </div>
+                  </div>
+                  <h5 class="fw-bold fs-4 mb-2">MikroTik Hotspot &amp; Custom Login</h5>
+                  <p class="text-secondary small mb-4">
+                    Konfigurasi layanan Hotspot pada MikroTik RouterOS lengkap dengan pembagian limit bandwidth per profil dan halaman login HTML kustom.
+                  </p>
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    class="project-detail-btn"
+                    data-title="MikroTik Hotspot & Custom Login"
+                    data-breadcrumb="Projects  >  MikroTik Hotspot & Custom Login"
+                    data-ss-files="project 3.jpeg,project 3..png,project 3..jpg,project 3..jpeg,project 3.png,project 3.jpg"
+                    data-stack="MikroTik RouterOS,Winbox,DHCP & Hotspot,HTML"
+                    data-desc="Konfigurasi layanan Hotspot pada MikroTik RouterOS lengkap dengan pembagian limit bandwidth per profil pengguna serta kustomisasi halaman login hotspot berbasis HTML.">
+                    Details <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CERTIFICATES -->
+        <div class="tab-panel" id="tab-certificates">
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-6">
+              <div class="cert-preview-card ios-liquid-glass" data-cert-src="img/ceritificate.jpeg" data-cert-title="Sertifikat Kompetensi — Dani Dwi Alfio">
+                <img src="img/ceritificate.jpeg" alt="Sertifikat Kompetensi Dani Dwi Alfio" />
+                <div class="mt-3 d-flex justify-content-between align-items-center">
+                  <div>
+                    <h6 class="fw-bold mb-1">Sertifikat Kompetensi — KKNI Level II TKJ</h6>
+                    <p class="text-secondary small mb-0">Predikat: Kompeten • Klik untuk memperbesar</p>
+                  </div>
+                  <i class="bi bi-arrows-fullscreen text-primary fs-5"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: TECH STACK -->
+        <div class="tab-panel" id="tab-techstack">
+          <div class="tech-grid-6">
+            <div class="tech-tile-card ios-liquid-glass">
+              <i class="bi bi-braces-asterisk tech-tile-icon" style="color:#38bdf8;"></i>
+              <span class="tech-tile-label">React</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass">
+              <span class="tech-tile-badge-js">JS</span>
+              <span class="tech-tile-label">JavaScript</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass">
+              <i class="bi bi-filetype-html tech-tile-icon" style="color:#f97316;"></i>
+              <span class="tech-tile-label">HTML5</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass">
+              <i class="bi bi-filetype-css tech-tile-icon" style="color:#3b82f6;"></i>
+              <span class="tech-tile-label">CSS3</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass">
+              <i class="bi bi-bootstrap-fill tech-tile-icon" style="color:#a855f7;"></i>
+              <span class="tech-tile-label">Bootstrap</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass">
+              <i class="bi bi-flag-fill tech-tile-icon" style="color:#60a5fa;"></i>
+              <span class="tech-tile-label">Font Awesome</span>
+            </div>
+
+            <div class="tech-tile-card ios-liquid-glass">
+              <i class="bi bi-router-fill tech-tile-icon" style="color:#38bdf8;"></i>
+              <span class="tech-tile-label">MikroTik</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass">
+              <i class="bi bi-diagram-3-fill tech-tile-icon" style="color:#22c55e;"></i>
+              <span class="tech-tile-label">Cisco IOS</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass">
+              <i class="bi bi-database-fill tech-tile-icon" style="color:#f59e0b;"></i>
+              <span class="tech-tile-label">MariaDB / MySQL</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass">
+              <i class="bi bi-server tech-tile-icon" style="color:#fb923c;"></i>
+              <span class="tech-tile-label">XAMPP</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass">
+              <i class="bi bi-git tech-tile-icon" style="color:#ef4444;"></i>
+              <span class="tech-tile-label">Git</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass">
+              <i class="bi bi-github tech-tile-icon" style="color:#f8fafc;"></i>
+              <span class="tech-tile-label">GitHub</span>
+            </div>
+
+            <div class="tech-tile-card ios-liquid-glass">
+              <i class="bi bi-code-square tech-tile-icon" style="color:#60a5fa;"></i>
+              <span class="tech-tile-label">VS Code</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass">
+              <i class="bi bi-terminal-fill tech-tile-icon" style="color:#94a3b8;"></i>
+              <span class="tech-tile-label">Winbox</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass">
+              <i class="bi bi-window-stack tech-tile-icon" style="color:#818cf8;"></i>
+              <span class="tech-tile-label">phpMyAdmin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALAMAN DETAIL PROJEK -->
+      <div id="projectDetailPage" class="project-detail-page d-none">
+        <div class="project-detail-topbar">
+          <button type="button" class="project-back-btn ios-liquid-glass" id="projectBackBtn">
+            <i class="bi bi-arrow-left"></i> Back
+          </button>
+          <div class="project-breadcrumb" id="detailBreadcrumb">Projects &gt; Topologi Cisco Manajemen Bandwidth Routing</div>
+        </div>
+
+        <div class="row align-items-center gy-4 mt-2">
+          <div class="col-lg-6">
+            <h2 class="project-detail-heading" id="detailPageTitle">Topologi Cisco Manajemen Bandwidth Routing</h2>
+            <p class="project-detail-copy" id="detailPageDesc"></p>
+
+            <div class="project-tech-section mt-4">
+              <div class="project-tech-label">Technologies Used</div>
+              <div class="project-tech-badges mt-3" id="detailPageBadges"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="project-showcase-frame ios-liquid-glass" id="detailShowcaseFrame"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MUSIC SECTION ================= -->
+  <section id="music" class="section-block pt-2">
+    <div class="container">
+      <div class="music-glass-panel ios-liquid-glass">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-5">
+            <div class="music-live-pill mb-2">
+              <span class="live-dot"></span>
+              <span id="musicStatusLabel">Spotify Full Player siap</span>
+            </div>
+            <h2 class="music-headline reveal-words">
+              A little music. A lot of ideas.
+            </h2>
+            <p class="hero-desc mt-3 mb-3">
+              Pilih lagu atau album di bawah—player Spotify memutar sesuai durasi asli lagu di Spotify (login akun Spotify di browser jika ingin memutar full track tanpa batas).
+            </p>
+
+            <div class="playlist-selector mb-4" id="playlistSelector">
+              <button type="button" class="playlist-btn active" data-type="track" data-id="5286QisT2ggzHMPZQjBmQN" data-label="Lagu Utama" data-url="https://open.spotify.com/track/5286QisT2ggzHMPZQjBmQN?si=8158b230db674828">
+                <i class="bi bi-disc-fill"></i> 0. Lagu Utama
+              </button>
+              <button type="button" class="playlist-btn" data-type="album" data-id="2KRJGm6ieDMGsQ1zp8dLS7" data-label="Album Pilihan #1" data-url="https://open.spotify.com/album/2KRJGm6ieDMGsQ1zp8dLS7?si=Fx8jAzzXRm-w-8Q6hC3IgA">
+                <i class="bi bi-vinyl-fill"></i> 1. Album
+              </button>
+              <button type="button" class="playlist-btn" data-type="track" data-id="35o9a4iAfLl5jRmqMX9c1D" data-label="Lagu Pilihan #2" data-url="https://open.spotify.com/track/35o9a4iAfLl5jRmqMX9c1D?si=8aefd858fd1943bb">
+                <i class="bi bi-music-note"></i> 2. Track 2
+              </button>
+              <button type="button" class="playlist-btn" data-type="track" data-id="4WFgvKVfEhb3IUAFGrutTR" data-label="Lagu Pilihan #3" data-url="https://open.spotify.com/track/4WFgvKVfEhb3IUAFGrutTR?si=3a737e4286eb4f7a">
+                <i class="bi bi-music-note"></i> 3. Track 3
+              </button>
+              <button type="button" class="playlist-btn" data-type="track" data-id="6kQMFeLyorqRkiX1n3goEa" data-label="Lagu Pilihan #4" data-url="https://open.spotify.com/track/6kQMFeLyorqRkiX1n3goEa?si=75707f171266416b">
+                <i class="bi bi-music-note"></i> 4. Track 4
+              </button>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn-primary-glow" id="retriggerMusicBtn">
+                <i class="bi bi-play-fill"></i> Muat Ulang Player
+              </button>
+              <a id="spotifyExternalLink" href="https://open.spotify.com/track/5286QisT2ggzHMPZQjBmQN?si=8158b230db674828" target="_blank" rel="noopener" class="btn-dark-outline">
+                <i class="bi bi-spotify text-success"></i> Buka di Spotify <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="spotify-embed-box" id="spotifyEmbedHost"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HUBUNGI SAYA & KOMENTAR (iOS LIQUID GLASS) ================= -->
+  <section id="contact" class="section-block pt-3 pb-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold display-5 reveal-words">Hubungi saya</h2>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <!-- KOLOM KIRI: FORM HUBUNGI + FIND ME -->
+        <div class="col-lg-5">
+          <div class="liquid-glass-card ios-liquid-glass h-100 d-flex flex-column justify-content-between">
+            <div>
+              <h3 class="contact-card-title mb-1">Hubungi</h3>
+              <p class="contact-card-sub mb-4">Ada yang mau didiskusikan? Langsung kirim pesan aja ya...</p>
+
+              <form id="contactForm" class="d-flex flex-column gap-3">
+                <div>
+                  <label for="contactName" class="glass-input-label">Nama</label>
+                  <div class="glass-input-wrap">
+                    <i class="bi bi-person"></i>
+                    <input type="text" id="contactName" class="glass-input" placeholder="Nama Anda" required />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contactEmail" class="glass-input-label">Email</label>
+                  <div class="glass-input-wrap">
+                    <i class="bi bi-envelope"></i>
+                    <input type="email" id="contactEmail" class="glass-input" placeholder="Email Anda" required />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contactMessage" class="glass-input-label">Pesan</label>
+                  <div class="glass-input-wrap align-items-start">
+                    <i class="bi bi-chat-left-text mt-1"></i>
+                    <textarea id="contactMessage" rows="3" class="glass-input" placeholder="Pesan Anda" required></textarea>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-primary-glow w-100 justify-content-center mt-1">
+                  <i class="bi bi-send"></i> Kirim Pesan
+                </button>
+                <div id="contactFeedback" class="glass-feedback d-none"></div>
+              </form>
+            </div>
+
+            <div class="mt-4 pt-3 border-top border-white border-opacity-10">
+              <div class="find-me-heading mb-3">FIND ME</div>
+              <div class="d-flex flex-column gap-2">
+                <a href="https://www.instagram.com/dhanzzq1?cnvx=eTBodm55czFhdzRo&utm_source=qr" target="_blank" rel="noopener" class="social-row-glass">
+                  <span class="social-row-icon ig-grad"><i class="bi bi-instagram"></i></span>
+                  <span class="d-flex flex-column">
+                    <strong>Instagram</strong>
+                    <small>@dhanzzq1</small>
+                  </span>
+                  <i class="bi bi-chevron-right ms-auto text-secondary"></i>
+                </a>
+
+                <a href="https://www.tiktok.com/@dhanzzq1?_r=1&_t=ZS-9BzOvOhStwT" target="_blank" rel="noopener" class="social-row-glass">
+                  <span class="social-row-icon tt-dark"><i class="bi bi-tiktok"></i></span>
+                  <span class="d-flex flex-column">
+                    <strong>TikTok</strong>
+                    <small>@dhanzzq1</small>
+                  </span>
+                  <i class="bi bi-chevron-right ms-auto text-secondary"></i>
+                </a>
+
+                <a href="https://github.com" target="_blank" rel="noopener" class="social-row-glass">
+                  <span class="social-row-icon gh-dark"><i class="bi bi-github"></i></span>
+                  <span class="d-flex flex-column">
+                    <strong>GitHub</strong>
+                    <small>@dhanzzq</small>
+                  </span>
+                  <i class="bi bi-chevron-right ms-auto text-secondary"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: KOMENTAR PENGUNJUNG -->
+        <div class="col-lg-7">
+          <div class="liquid-glass-card ios-liquid-glass h-100 d-flex flex-column">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-chat-square-text text-primary fs-5"></i>
+              <h3 class="contact-card-title mb-0">Komentar (<span id="commentCount">4</span>)</h3>
+            </div>
+
+            <form id="commentForm" class="d-flex flex-column gap-3 mb-4">
+              <div>
+                <label for="commentAuthor" class="glass-input-label">Nama</label>
+                <input type="text" id="commentAuthor" class="glass-input glass-input-plain" placeholder="Masukkan nama kamu" required />
+              </div>
+
+              <div>
+                <label for="commentText" class="glass-input-label">Komentar</label>
+                <textarea id="commentText" rows="3" class="glass-input glass-input-plain" placeholder="Tulis komentar kamu di sini..." required></textarea>
+              </div>
+
+              <div>
+                <label class="glass-input-label">Foto Profil (opsional)</label>
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                  <label for="commentAvatarFile" class="glass-file-btn mb-0">
+                    <i class="bi bi-upload"></i> <span id="commentFileLabel">Pilih Foto Profil</span>
+                  </label>
+                  <input type="file" id="commentAvatarFile" accept="image/*" class="d-none" />
+                  <img id="commentAvatarPreview" src="" alt="Preview Avatar" class="comment-avatar-preview d-none" />
+                </div>
+                <small class="text-secondary d-block mt-1" style="font-size: 0.72rem;">
+                  Ukuran file maksimal 5 MB • Opsional
+                </small>
+              </div>
+
+              <button type="submit" class="btn-primary-glow w-100 justify-content-center">
+                <i class="bi bi-send-fill"></i> Kirim Komentar
+              </button>
+              <div id="commentFeedback" class="glass-feedback d-none"></div>
+            </form>
+
+            <div class="comments-list-scroll d-flex flex-column gap-2" id="commentsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="liquid-glass-card ios-liquid-glass mt-4 py-3 px-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center small text-secondary gap-2">
+          <span>© 2026 portofolio dhanzzq • Dani Dwi Alfio. All rights reserved.</span>
+          <span>XI TJKT 1 • SMKN 1 Kota Blitar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX SERTIFIKAT -->
+  <div class="cert-lightbox" id="certLightbox" aria-hidden="true">
+    <button type="button" class="cert-lightbox-close" id="certLightboxClose" aria-label="Tutup">
+      <i class="bi bi-x-lg"></i>
+    </button>
+    <div class="cert-lightbox-inner">
+      <img id="certLightboxImg" src="img/ceritificate.jpeg" alt="Sertifikat Kompetensi" />
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
